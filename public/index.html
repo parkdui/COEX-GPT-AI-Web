@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coex LLM Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="chat-container">
+      <div id="messages"></div>
+      <form id="chat-form">
+        <input
+          id="input"
+          type="text"
+          autocomplete="off"
+          placeholder="질문을 입력하세요"
+          required
+        />
+        <button type="submit">전송</button>
+      </form>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="chat.js" defer></script>
+    <script>
+      const messagesEl = document.getElementById("messages");
+      const welcomeEl = document.createElement("div");
+      welcomeEl.className = "message bot";
+      welcomeEl.innerText =
+        "안녕하세요! 전시 안내 챗봇입니다.\n" +
+        "전시에 대해 궁금한 점을 말씀해 주세요.";
+      messagesEl.appendChild(welcomeEl);
+    </script>
+  </body>
+</html>
